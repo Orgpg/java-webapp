@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Java WebApp</title>
+  </head>
+  <body>
+    <h1>Java WebApp (Spring Boot)</h1>
+
+    <button id="btn">Call /api/hello</button>
+    <pre id="out"></pre>
+
+    <script>
+      const out = document.getElementById("out");
+      document.getElementById("btn").onclick = async () => {
+        const res = await fetch("/api/hello?name=Wai%20Phyo");
+        out.textContent = JSON.stringify(await res.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>
